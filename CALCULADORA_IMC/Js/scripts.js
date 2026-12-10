@@ -42,7 +42,7 @@ const imcTable = document.querySelector("#imc-table");
 const heightInput = document.querySelector("#height");
 const weightInput = document.querySelector("#weight");
 const calcBtn = document.querySelector("#calc-btn");
-const clearBtn = document.querySelector("#clear-btn");
+const cleanBtn = document.querySelector("#clean-btn");
 const calcContainer = document.querySelector("#calc-container");
 const resultContainer = document.querySelector("#result-container");
 const imcNumber = document.querySelector("#imc-number span");
@@ -72,23 +72,23 @@ function createTable(data) {
   });
 }
 
-function clearInputs() {
+function cleanInputs() {
   heightInput.value = "";
   weightInput.value = "";
-  imcNumber.classList = "";
-  imcInfo.classList = "";
+  imcNumber.className = "";
+  imcInfo.className = "";
 }
 
-function valiDigits(text) {
+function validDigits(text) {
   return text.replace(/[^0-9,]/g, "");
 }
 
-function calcImc(weight, height) {
+function calcImc(height, weight) {
   const imc = (weight / (height * height)).toFixed(1);
   return imc;
 }
 
-function showOrHideResult() {
+function showOrHideResults() {
   calcContainer.classList.toggle("hide");
   resultContainer.classList.toggle("hide");
 }
@@ -98,8 +98,8 @@ createTable(data);
 // Eventos
 [heightInput, weightInput].forEach((el) => {
   el.addEventListener("input", (e) => {
-    const updateValue = valiDigits(e.target.value);
-    e.target.value = updateValue;
+    const updatedValue = validDigits(e.target.value);
+    e.target.value = updatedValue;
   });
 });
 calcBtn.addEventListener("click", (e) => {
@@ -107,9 +107,11 @@ calcBtn.addEventListener("click", (e) => {
   const weight = +weightInput.value.replace(",", ".");
   const height = +heightInput.value.replace(",", ".");
 
+  console.log(weight, height);
+
   if (!weight || !height) return;
 
-  const imc = calcImc(weight, height);
+  const imc = calcImc(height, weight);
 
   let info;
 
@@ -118,8 +120,6 @@ calcBtn.addEventListener("click", (e) => {
       info = item.info;
     }
   });
-
-  console.log(info);
 
   if (!info) return;
 
@@ -149,14 +149,14 @@ calcBtn.addEventListener("click", (e) => {
       break;
   }
 
-  showOrHideResult();
+  showOrHideResults();
 });
-clearBtn.addEventListener("click", (e) => {
+cleanBtn.addEventListener("click", (e) => {
   e.preventDefault();
-  clearInputs();
+  cleanInputs();
 });
 
-backBtn.addEventListener("click", () => {
-  clearInputs();
-  showOrHideResult();
+backBtn.addEventListener("click", (e) => {
+  cleanInputs();
+  showOrHideResults();
 });
