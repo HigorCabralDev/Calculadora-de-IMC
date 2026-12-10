@@ -1,64 +1,38 @@
 # Calculadora de IMC
 
-Calculadora de Índice de Massa Corporal (IMC) feita com HTML, CSS e JavaScript puro.
-
-O usuário informa a altura e o peso. A calculadora mostra o valor do IMC e a classificação, com uma cor para cada faixa, e exibe uma tabela de referência.
-
-## Funcionalidades
-
-- Cálculo do IMC a partir da altura (m) e do peso (kg)
-- Aceita números com vírgula (ex: `1,75` e `70,5`)
-- Bloqueia a digitação de letras e símbolos nos campos
-- Mostra a classificação com uma cor para cada faixa:
-  - 🟢 Normal
-  - 🟡 Magreza e Sobrepeso
-  - 🟠 Obesidade
-  - 🔴 Obesidade grave
-- Tabela de classificações gerada dinamicamente pelo JavaScript
-- Botão para limpar os campos e botão para voltar ao formulário
-
-## Tabela de classificação
-
-| IMC               | Classificação   | Obesidade (grau) |
-| ----------------- | --------------- | ---------------- |
-| Menor que 18,5    | Magreza         | 0                |
-| Entre 18,5 e 24,9 | Normal          | 0                |
-| Entre 25,0 e 29,9 | Sobrepeso       | I                |
-| Entre 30,0 e 39,9 | Obesidade       | II               |
-| Maior que 40,0    | Obesidade grave | III              |
-
-## Tecnologias
-
-- HTML5
-- CSS3 (Flexbox)
-- JavaScript (manipulação do DOM e eventos)
-- Fonte [Lato](https://fonts.google.com/specimen/Lato) do Google Fonts
-
-## Estrutura do projeto
-
-```
-CALCULADORA_IMC/
-├── index.html
-├── css/
-│   └── styles.css
-└── js/
-    └── scripts.js
-```
+Aplicação web que calcula o Índice de Massa Corporal (IMC) a partir da altura e do peso. O resultado é exibido com uma casa decimal, uma classificação destacada por cor e uma tabela de referência.
 
 ## Como executar
 
-1. Clone o repositório:
-   ```bash
-   git clone <url-do-repositorio>
-   ```
-2. Abra o arquivo `index.html` no navegador.
+1. Abra o arquivo [index.html](index.html) no navegador.
+2. Informe a altura em metros e o peso em quilogramas. Use vírgula nos valores decimais.
+3. Clique em **Calcular** para ver o resultado. Use **Limpar** para apagar os campos ou **Voltar** para fazer outro cálculo.
 
-Também dá para abrir com a extensão **Live Server** do VS Code.
+Por exemplo, com **1,75 m** e **70,5 kg**, a calculadora exibe **23.0** e a classificação **Normal**.
+
+## Como funciona
+
+O JavaScript filtra os campos para manter apenas dígitos e vírgulas. Depois, calcula o IMC dividindo o peso pela altura ao quadrado. O mesmo conjunto de dados é usado para classificar o resultado arredondado e gerar a tabela na página.
+
+| IMC calculado | Classificação | Cor do resultado |
+| --- | --- | --- |
+| Até 18,4 | Magreza | 🟡 Amarelo |
+| 18,5 a 24,9 | Normal | 🟢 Verde |
+| 25,0 a 29,9 | Sobrepeso | 🟡 Amarelo |
+| 30,0 a 39,9 | Obesidade | 🟠 Laranja |
+| 40,0 a 99,0 | Obesidade grave | 🔴 Vermelho |
+
+Na versão atual, valores de IMC acima de 99,0 ficam fora das faixas do código e a tela de resultado não é exibida.
+
+## Tecnologias e arquivos
+
+- [index.html](index.html) — estrutura do formulário e da área de resultados.
+- [css/styles.css](css/styles.css) — layout com Flexbox, fonte Lato e cores das classificações.
+- [Js/scripts.js](Js/scripts.js) — cálculo, eventos dos botões e geração da tabela.
 
 ## O que aprendi
 
-- Criar elementos HTML pelo JavaScript (`createElement` e `appendChild`)
-- Usar `addEventListener` e `preventDefault()` em formulários
-- Validar a entrada com expressões regulares (`replace` com regex)
-- Mostrar e esconder seções com `classList.toggle`
-- Organizar os dados em um array de objetos e reaproveitar esse array na tabela e no cálculo
+- Tratar eventos de formulário com `addEventListener` e `preventDefault()`.
+- Filtrar entradas com expressões regulares.
+- Criar elementos HTML com `createElement` e `appendChild`.
+- Alternar entre formulário e resultado com `classList.toggle`.
