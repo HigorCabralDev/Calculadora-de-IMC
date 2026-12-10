@@ -66,6 +66,26 @@ function createTable(data) {
     imcTable.appendChild(div);
   });
 }
+
+function clearInputs() {
+  heightInput.value = "";
+  weightInput.value = "";
+}
+
+function valiDigits(text) {
+  return text.replace(/[^0-9,]/g, "");
+}
 // Inicialização
 createTable(data);
+
 // Eventos
+[heightInput, weightInput].forEach((el) => {
+  el.addEventListener("input", (e) => {
+    const updateValue = valiDigits(e.target.value);
+    e.target.value = updateValue;
+  });
+});
+clearBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  clearInputs();
+});
