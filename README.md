@@ -1,10 +1,12 @@
 # Calculadora de IMC
 
+🔗 **Acesse o site:** https://higorcabraldev.github.io/Calculadora-de-IMC/
+
 Aplicação web que calcula o Índice de Massa Corporal (IMC) a partir da altura e do peso. O resultado é exibido com uma casa decimal, uma classificação destacada por cor e uma tabela de referência.
 
 ## Como executar
 
-1. Abra o arquivo [index.html](index.html) no navegador.
+1. Na pasta do projeto, abra o arquivo `index.html` no navegador.
 2. Informe a altura em metros e o peso em quilogramas. Use vírgula nos valores decimais.
 3. Clique em **Calcular** para ver o resultado. Use **Limpar** para apagar os campos ou **Voltar** para fazer outro cálculo.
 
@@ -26,9 +28,9 @@ Na versão atual, valores de IMC acima de 99,0 ficam fora das faixas do código 
 
 ## Tecnologias e arquivos
 
-- [index.html](index.html) — estrutura do formulário e da área de resultados.
-- [css/styles.css](css/styles.css) — layout com Flexbox, fonte Lato e cores das classificações.
-- [Js/scripts.js](Js/scripts.js) — cálculo, eventos dos botões e geração da tabela.
+- `index.html` — estrutura do formulário e da área de resultados.
+- `css/styles.css` — layout com Flexbox, fonte Lato e cores das classificações.
+- `js/scripts.js` — cálculo, eventos dos botões e geração da tabela.
 
 ## O que aprendi
 
